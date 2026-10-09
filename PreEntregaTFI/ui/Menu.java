@@ -3,19 +3,23 @@ package ui;
 import java.util.Scanner;
 import java.util.List;
 
+//import model.Pedido;
 import model.Producto;
 import util.Validator;
 import service.ProductService;
+//import service.PedidoService;
 
 
 public class Menu {
 
     private final Scanner sc;
     private final ProductService service;
+    //private final PedidoService pedidoService;
 
     public Menu(Scanner sc, ProductService service) {
         this.sc = sc;
         this.service = service;
+        //this.pedidoService = pedidoService;
     }
 
     public void mostrarMenu() {
@@ -25,9 +29,9 @@ public class Menu {
         System.out.println("3) Buscar producto por ID");
         System.out.println("4) Actualizar producto");
         System.out.println("5) Eliminar producto");
-        System.out.println("5) Crear pedido");
-        System.out.println("5) Listar pedidos");
-        System.out.println("6) Salir");
+        System.out.println("6) Crear pedido (No funciona)");
+        System.out.println("7) Listar pedidos (No funciona)");
+        System.out.println("8) Salir");
         System.out.println("==============================================");
     }
 
@@ -39,8 +43,6 @@ public class Menu {
         String categoria = Validator.leerTexto(sc, "Categoría: ");
 
          
-        
-
         Producto p = new Producto(nombre,precio,stock,categoria);
         Producto guardado = service.guardar(p);
         
@@ -91,4 +93,13 @@ public class Menu {
         service.eliminar(id);
         System.out.println("Producto eliminado.");
     }
+
+    /*public void crearPedido() {
+    pedidoService.crearPedido(sc);
+    }
+
+    public void listarPedidos() {
+        pedidoService.listarPedidos();
+    }*/
+
 }

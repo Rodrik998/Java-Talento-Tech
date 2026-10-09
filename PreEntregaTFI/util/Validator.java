@@ -3,8 +3,6 @@ package util;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-import exceptions.StockInsuficienteExeption;
-
 public class Validator {
     public static void validarNombre(String nombre){
         if(nombre == null || nombre.trim().isEmpty()){

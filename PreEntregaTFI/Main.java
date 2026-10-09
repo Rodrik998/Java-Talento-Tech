@@ -1,10 +1,15 @@
+//import java.util.ArrayList;
+//import java.util.List;
 import java.util.Scanner;
 
 import exceptions.ProductoNoEncontradoException;
 import exceptions.StockInsuficienteExeption;
 import model.Producto;
+//import model.Pedido;
+//import model.LineaPedido;
 import service.ProductService;
 import ui.Menu;
+//import service.PedidoService;
 import util.Validator;
 
 
@@ -29,7 +34,9 @@ public class Main{
                     case 3 -> menu.buscarProducto();
                     case 4 -> menu.actualizarProducto();
                     case 5 -> menu.eliminarProducto();
-                    case 6 -> System.out.println("Hasta Luego");
+                    //case 6 -> menu.crearPedido();
+                    //case 7 -> menu.listarPedidos();
+                    case 8 -> System.out.println("Hasta Luego");
                     default -> System.out.println("Elija una opción");
                 }
             } 
