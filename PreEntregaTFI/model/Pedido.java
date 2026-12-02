@@ -1,46 +1,47 @@
-/*package model;
+package model;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Pedido {
+
     private static int contadorId = 1;
 
     private int id;
-    private List<LineaPedido> Lineas;
+    private List<LineaPedido> lineas;
     private double total;
 
     public Pedido() {
         this.id = contadorId++;
-        this.Lineas = new ArrayList<>();
+        this.lineas = new ArrayList<>();
         this.total = 0;
     }
 
-    public int getId() { 
-        return id; 
+    public int getId() {
+        return id;
     }
 
-    public List<LineaPedido> getLineas() { 
-        return Lineas;
+    public List<LineaPedido> getLineas() {
+        return lineas;
     }
-    
-    public double getTotal() { 
-        return total; 
+
+    public double getTotal() {
+        return total;
     }
 
     public void agregarLinea(LineaPedido linea) {
-    Lineas.add(linea);
+        lineas.add(linea);
         total += linea.calcularSubtotal();
     }
 
     public boolean estaVacio() {
-        return Lineas.isEmpty();
+        return lineas.isEmpty();
     }
 
     @Override
-    public String toString(){
-        return "ID: " + this.id +
-        "\nPedido: " + this.Lineas +
-        "\nTotal: %" + total;
+    public String toString() {
+        return "ID: " + id +
+                "\nPedido: " + lineas +
+                "\nTotal: $" + String.format("%.2f", total);
     }
-}*/
+}

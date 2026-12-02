@@ -1,4 +1,4 @@
-/*package service;
+package service;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +11,7 @@ import model.LineaPedido;
 public class PedidoService {
     private List<Pedido> pedidos = new ArrayList<>();
     private List<Producto> productos;
-    private Scanner sc;
+    private Scanner sc = new Scanner(System.in);
 
     public PedidoService(List<Producto> productos, Scanner sc) {
         this.productos = productos;
@@ -130,4 +130,4 @@ public class PedidoService {
             }
         }
     }
-}*/
+}

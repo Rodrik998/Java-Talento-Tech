@@ -3,6 +3,8 @@ package service;
 import java.util.ArrayList;
 import java.util.List;
 
+import service.ProductService;
+
 import model.Producto;
 import util.Validator;
 import exceptions.ProductoNoEncontradoException;
@@ -10,6 +12,7 @@ import exceptions.ProductoNoEncontradoException;
 
 public class ProductService {
     private List <Producto> productos = new ArrayList<>();
+    private ProductService productService;
 
     private static int contadorID = 1;
 

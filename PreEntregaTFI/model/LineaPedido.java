@@ -1,10 +1,4 @@
-/*
 package model;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import model.Pedido;
 
 public class LineaPedido {
     private Producto producto;
@@ -15,12 +9,12 @@ public class LineaPedido {
         this.cantidad = cantidad;
     }
 
-    public Producto getProducto() { 
-        return producto; 
+    public Producto getProducto() {
+        return producto;
     }
 
-    public int getCantidad() { 
-        return cantidad; 
+    public int getCantidad() {
+        return cantidad;
     }
 
     public double calcularSubtotal() {
@@ -32,4 +26,4 @@ public class LineaPedido {
         return String.format("  - %s x%d = $%.2f",
                 producto.getNombre(), cantidad, calcularSubtotal());
     }
-}*/
+}

@@ -8,8 +8,8 @@ import model.Producto;
 //import model.Pedido;
 //import model.LineaPedido;
 import service.ProductService;
+import service.PedidoService;
 import ui.Menu;
-//import service.PedidoService;
 import util.Validator;
 
 
@@ -17,7 +17,8 @@ public class Main{
     public static void main(String[] args){
         ProductService service = new ProductService();
         Scanner sc = new Scanner(System.in);
-        Menu menu = new Menu(sc, service);
+        PedidoService pedidoService = new PedidoService(service.listarTodos(), sc);
+        Menu menu = new Menu(sc, service, pedidoService);
         cargarDatosDePrueba(service);
 
         int opcion;
@@ -34,8 +35,8 @@ public class Main{
                     case 3 -> menu.buscarProducto();
                     case 4 -> menu.actualizarProducto();
                     case 5 -> menu.eliminarProducto();
-                    //case 6 -> menu.crearPedido();
-                    //case 7 -> menu.listarPedidos();
+                    case 6 -> menu.crearPedido();
+                    case 7 -> menu.listarPedidos();
                     case 8 -> System.out.println("Hasta Luego");
                     default -> System.out.println("Elija una opción");
                 }
@@ -46,7 +47,7 @@ public class Main{
             catch (IllegalArgumentException e){
                 System.out.println(e.getMessage());
             }
-        } while (opcion != 6);
+        } while (opcion != 8);
 
         sc.close();
     }
