@@ -1,12 +1,8 @@
-//import java.util.ArrayList;
-//import java.util.List;
 import java.util.Scanner;
 
 import exceptions.ProductoNoEncontradoException;
 import exceptions.StockInsuficienteExeption;
 import model.Producto;
-//import model.Pedido;
-//import model.LineaPedido;
 import service.ProductService;
 import service.PedidoService;
 import ui.Menu;
@@ -16,11 +12,14 @@ import util.Validator;
 public class Main{
     public static void main(String[] args){
         ProductService service = new ProductService();
-        Scanner sc = new Scanner(System.in);
-        PedidoService pedidoService = new PedidoService(service.listarTodos(), sc);
-        Menu menu = new Menu(sc, service, pedidoService);
+
         cargarDatosDePrueba(service);
 
+        Scanner sc = new Scanner(System.in);
+
+        PedidoService pedidoService = new PedidoService(service);
+        Menu menu = new Menu(sc, service, pedidoService);
+        
         int opcion;
 
         do

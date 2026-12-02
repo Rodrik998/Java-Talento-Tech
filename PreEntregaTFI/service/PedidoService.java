@@ -1,21 +1,19 @@
-package service;
+/*package service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
-import model.Producto;
+import exceptions.ProductoNoEncontradoException;
+
 import model.Pedido;
 import model.LineaPedido;
 
 public class PedidoService {
     private List<Pedido> pedidos = new ArrayList<>();
-    private List<Producto> productos;
-    private Scanner sc = new Scanner(System.in);
+    private final ProductService productService;
 
-    public PedidoService(List<Producto> productos, Scanner sc) {
-        this.productos = productos;
-        this.sc = sc;
+    public PedidoService(ProductService productService) {
+        this.productService = productService;
     }
 
     public void crearPedido() {
@@ -129,5 +127,164 @@ public class PedidoService {
                 System.out.print("Ingrese un número válido: ");
             }
         }
+    }
+}*/
+
+package service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import model.Pedido;
+import model.Producto;
+import model.LineaPedido;
+import model.EstadoPedido;
+
+public class PedidoService {
+
+    private final List<Pedido> pedidos = new ArrayList<>();
+    private final ProductService productService;
+
+    public PedidoService(ProductService productService) {
+        this.productService = productService;
+    }
+
+    public Pedido crearPedido(List<LineaPedido> lineas) {
+
+        if (lineas == null || lineas.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "No se puede crear un pedido vacío.");
+        }
+
+        List<LineaPedido> lineasConsolidadas = new ArrayList<>();
+
+        // Validar y consolidar productos repetidos.
+        for (LineaPedido linea : lineas) {
+
+            if (linea == null || linea.getProducto() == null) {
+                throw new IllegalArgumentException(
+                        "El pedido contiene una línea inválida.");
+            }
+
+            int idProducto = linea.getProducto().getID();
+            int cantidad = linea.getCantidad();
+
+            if (cantidad <= 0) {
+                throw new IllegalArgumentException(
+                        "La cantidad debe ser mayor a cero.");
+            }
+
+            Producto producto = productService.obtenerPorId(idProducto);
+
+            LineaPedido existente = buscarLinea(
+                    lineasConsolidadas, producto);
+
+            if (existente != null) {
+                int nuevaCantidad = existente.getCantidad() + cantidad;
+
+                lineasConsolidadas.remove(existente);
+
+                lineasConsolidadas.add(
+                        new LineaPedido(producto, nuevaCantidad));
+
+            } else {
+                lineasConsolidadas.add(
+                        new LineaPedido(producto, cantidad));
+            }
+        }
+
+        // Comprobar el stock antes de crear el pedido.
+        for (LineaPedido linea : lineasConsolidadas) {
+
+            Producto producto = linea.getProducto();
+
+            if (linea.getCantidad() > producto.getStock()) {
+                throw new IllegalArgumentException(
+                        "Stock insuficiente para " + producto.getNombre()
+                        + ". Disponible: " + producto.getStock());
+            }
+        }
+
+        Pedido pedido = new Pedido();
+
+        for (LineaPedido linea : lineasConsolidadas) {
+            pedido.agregarLinea(linea);
+        }
+
+        pedidos.add(pedido);
+
+        return pedido;
+    }
+
+    public Pedido confirmarPedido(Pedido pedido) {
+
+        if (pedido == null || !pedidos.contains(pedido)) {
+            throw new IllegalArgumentException(
+                    "El pedido no existe.");
+        }
+
+        if (pedido.getEstado() != EstadoPedido.PENDIENTE) {
+            throw new IllegalArgumentException(
+                    "El pedido no está pendiente.");
+        }
+
+        // Volver a comprobar todo el stock antes de descontarlo.
+        for (LineaPedido linea : pedido.getLineas()) {
+
+            Producto producto = productService.obtenerPorId(
+                    linea.getProducto().getID());
+
+            if (linea.getCantidad() > producto.getStock()) {
+                throw new IllegalArgumentException(
+                        "Stock insuficiente para " + producto.getNombre()
+                        + ". Disponible: " + producto.getStock());
+            }
+        }
+
+        // Descontar stock solamente después de validar todas las líneas.
+        for (LineaPedido linea : pedido.getLineas()) {
+
+            Producto producto = productService.obtenerPorId(
+                    linea.getProducto().getID());
+
+            producto.setStock(
+                    producto.getStock() - linea.getCantidad());
+        }
+
+        pedido.setEstado(EstadoPedido.CONFIRMADO);
+
+        return pedido;
+    }
+
+    public void descartarPedido(Pedido pedido) {
+
+        if (pedido == null || !pedidos.contains(pedido)) {
+            throw new IllegalArgumentException(
+                    "El pedido no existe.");
+        }
+
+        if (pedido.getEstado() != EstadoPedido.PENDIENTE) {
+            throw new IllegalArgumentException(
+                    "Solo se pueden descartar pedidos pendientes.");
+        }
+
+        pedido.setEstado(EstadoPedido.CANCELADO);
+    }
+
+    public List<Pedido> listarPedidos() {
+        return new ArrayList<>(pedidos);
+    }
+
+    private LineaPedido buscarLinea(
+            List<LineaPedido> lineas, Producto producto) {
+
+        for (LineaPedido linea : lineas) {
+
+            if (linea.getProducto().getID() == producto.getID()) {
+                return linea;
+            }
+        }
+
+        return null;
     }
 }
